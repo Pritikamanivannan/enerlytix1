@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENERLYTIX — AI-Powered Energy Management &amp; Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Fixed / Collapsible Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand" data-route="overview" aria-label="ENERLYTIX Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.5" opacity="0.45"/>
+              <path d="M15.5 5.5L8.5 15H14L12.5 22.5L19.5 13H14L15.5 5.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ENERLYTIX</span>
+            <span class="brand-tag">Energy Intelligence</span>
+          </div>
+        </a>
+        <button
+          class="icon-btn sidebar-collapse-btn"
+          id="sidebar-collapse-btn"
+          type="button"
+          title="Collapse sidebar"
+          aria-label="Toggle sidebar width"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group-label">Platform</div>
+        <button class="nav-item active" data-route="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 9.5L10 3.5L17 9.5V16.5C17 17.05 16.55 17.5 16 17.5H4C3.45 17.5 3 17.05 3 16.5V9.5Z" stroke-linejoin="round"/>
+              <path d="M7.5 17.5V11.5H12.5V17.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Overview</span>
+        </button>
+
+        <button class="nav-item" data-route="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="6" height="6" rx="1.5"/>
+              <rect x="11" y="3" width="6" height="4" rx="1.5"/>
+              <rect x="11" y="9" width="6" height="8" rx="1.5"/>
+              <rect x="3" y="11" width="6" height="6" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Energy Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-route="realtime" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2.5 10H5.5L7.5 5L10.5 15L13 8.5L14.5 10H17.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Real-Time Monitoring</span>
+          <span class="nav-dot-live" title="Simulated telemetry active" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-route="predictions" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 15.5L7.5 11L11 13L16.5 6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 6H16.5V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">AI Predictions</span>
+        </button>
+
+        <div class="nav-group-label">Operations</div>
+        <button class="nav-item" data-route="alerts" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 3.2L17.2 16H2.8L10 3.2Z" stroke-linejoin="round"/>
+              <path d="M10 8V11.5" stroke-linecap="round"/>
+              <circle cx="10" cy="13.8" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="nav-label">Smart Alerts</span>
+          <span class="nav-badge" id="sidebar-alert-badge">3</span>
+        </button>
+
+        <button class="nav-item" data-route="recommendations" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 2.8C7.1 2.8 4.8 5.1 4.8 8C4.8 9.9 5.8 11.5 7.3 12.4V14.2C7.3 14.8 7.8 15.2 8.4 15.2H11.6C12.2 15.2 12.7 14.8 12.7 14.2V12.4C14.2 11.5 15.2 9.9 15.2 8C15.2 5.1 12.9 2.8 10 2.8Z" stroke-linejoin="round"/>
+              <path d="M8.3 17.2H11.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Energy Recommendations</span>
+        </button>
+
+        <button class="nav-item" data-route="cost" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M6 4.5H14M6 8.5H14M6 4.5C8.8 4.5 10.5 5.9 10.5 8.5C10.5 11.1 8.8 12.2 6 12.2L12.5 16.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Cost Analysis</span>
+        </button>
+
+        <div class="nav-group-label">System</div>
+        <button class="nav-item" data-route="settings" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="10" cy="10" r="2.6"/>
+              <path d="M10 2.8V4.6M10 15.4V17.2M17.2 10H15.4M4.6 10H2.8M15.1 4.9L13.8 6.2M6.2 13.8L4.9 15.1M15.1 15.1L13.8 13.8M6.2 6.2L4.9 4.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="facility-pill">
+          <div class="facility-pill-head">
+            <span class="status-pulse" id="sidebar-sim-dot"></span>
+            <span class="facility-pill-label" id="sidebar-sim-status">Simulated Telemetry</span>
+          </div>
+          <div class="facility-name" id="sidebar-facility-name">Meridian Tech Park · Tower A</div>
+          <div class="facility-meta" id="sidebar-facility-meta">Tariff: ₹7.55/kWh · 4 Meters Online</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="topbar-eyebrow" id="topbar-eyebrow">ENERLYTIX Suite</span>
+            <h1 class="topbar-title" id="topbar-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-status" title="Smart meter telemetry is simulated locally for prototype demonstration">
+            <span class="status-dot"></span>
+            <span class="topbar-status-text" id="topbar-live-load">112.4 kW Live (Simulated)</span>
+          </div>
+          <button class="topbar-alert-btn" id="topbar-alert-btn" type="button" title="View active energy alerts">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M10 3.2L17.2 16H2.8L10 3.2Z" stroke-linejoin="round"/>
+              <path d="M10 8V11.5" stroke-linecap="round"/>
+              <circle cx="10" cy="13.8" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="topbar-alert-count">3 Alerts</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="topbar-cta-btn" type="button">
+            Explore Dashboard
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content" tabindex="-1">
+        <!-- Active view rendered dynamically by js/pages.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Chart Hover Tooltip -->
+  <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/forecast.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/pages.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
